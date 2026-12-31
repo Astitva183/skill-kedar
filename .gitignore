@@ -1,0 +1,7 @@
+# The downloaded reel belongs to its creator: study it locally, never publish it.
+reference/
+node_modules/
+out/
+*.mp4
+*.mov
+.DS_Store
