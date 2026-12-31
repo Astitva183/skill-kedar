@@ -1,0 +1,27 @@
+{
+  "name": "one-take-explainer-starter",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "still": "remotion still OneTake out/still.png",
+    "draft": "remotion render OneTake out/draft.mp4 --scale=0.5",
+    "render": "remotion render OneTake out/final.mp4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.553",
+    "@remotion/google-fonts": "4.0.553",
+    "@remotion/three": "4.0.553",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.553",
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/three": "0.182.0",
+    "typescript": "^5.9.0"
+  }
+}
