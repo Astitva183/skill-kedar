@@ -26,9 +26,11 @@ Pick Gemini Helium at High, then work in stages rather than asking for the whole
 | `references/script-formula.md` | Story structure and line style |
 | `references/style-breakdown.md` | Look, camera, effects, captions, sound |
 | `references/shot-map.md` | The reference reel, beat by beat |
-| `assets/starter/` | Working 17-second example to build from |
+| `references/build-notes.md` | How to get the painted look, and problems already solved |
+| `assets/starter/` | Working 17-second example, painted-look renderer, voice and sound-effect makers |
 | `scripts/check_reel.sh` | Checks a finished video |
+| `scripts/compare_reel.py` | Compares pace, detail, colour and sound with a reference |
 
-Needs Node.js and ffmpeg. Remotion is free for individuals and small teams; larger companies need a licence.
+Needs Node.js and ffmpeg. The voice, sound and comparison scripts also need Python with `numpy`, `soundfile` and `edge-tts` (or `kokoro`). Remotion is free for individuals and small teams; larger companies need a licence.
 
 The reference reel is by [@learnwithdev.hq](https://www.instagram.com/p/DhZuqdwMbHY/). It is not included here. Learn from the method and make your own.

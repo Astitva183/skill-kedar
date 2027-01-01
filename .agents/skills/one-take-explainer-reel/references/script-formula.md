@@ -26,6 +26,26 @@ The remaining time is spent naming parts and on analogies.
 
 Each fix must cause or expose the next problem. If two rounds can swap places, the chain is a list, not a story. Rewrite it.
 
+## Worked example: how a fighter jet stands still in the air
+
+328 words in 108 s (183 a minute), 107 caption phrases, 5 words at most, five names.
+
+| Round | Problem | Fix | Name |
+|---|---|---|---|
+| 1 | Slow down and the lift is gone | Raise the nose so the wing pushes air down | none |
+| 2 | Raise it more and the air tears off | A movable flap at the wing root makes a vortex that holds the air | stall, LEVCON |
+| 3 | At zero speed there is no air at all | Stand on the engines instead of the wings | none |
+| 4 | The engines are too weak | Spray fuel into the hot gas again; carry less fuel | afterburner |
+| 5 | It tips over like a broom on a finger, and the tail flaps do nothing without air | Turn the mouth of the engine | thrust vectoring |
+| 6 | The pilot's hands are too slow | A computer in between corrects it all the time | fly by wire |
+
+Then the recap replays the winning steps in 6.4 seconds (nose up, speed zero, fire carries the weight, nozzle keeps the balance), and the twist says a jet that stands still is an easy target. Notice:
+
+- A failure can be named as well as a part ("stall").
+- Round 3 throws away what rounds 1 and 2 built. That is the turn of the story.
+- A fix can fail on screen before the right one arrives: the tail flaps flap and nothing happens.
+- A claim nobody has checked is spoken as a claim ("test pilot ka daava hai"), not as a fact.
+
 ## Line style
 
 - Spoken Hinglish in Roman letters. Talk to one friend ("bhai"), not a class.

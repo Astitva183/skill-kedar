@@ -28,7 +28,9 @@ Read `references/script-formula.md`. Write the fail/fix chain first, then the li
 Read `references/style-breakdown.md` (look, camera, effects, captions, sound). For each line write: camera position, what moves, which effect, how it connects to the next shot. `references/shot-map.md` shows how the reference reel solved 25 beats.
 
 ### 3. Voice and timing
-Record or generate the voice before animating. Aim for 170 to 190 words a minute with pauses of 0.25 to 0.45 s between ideas. Get start times for every word (forced alignment, or a transcription tool with word timestamps), then correct the spelling by hand. No voice yet? Use estimated timings and say the video is timed to a placeholder.
+Make the voice before animating. Aim for 170 to 190 words a minute with pauses of 0.25 to 0.45 s between ideas.
+
+Write the lines in `audio/script.txt` of the starter, then run `python audio/make_voice.py <voice> <speed>`. It makes `public/voice.wav` and `src/voice.json` with the start of every word. Tie each beat to a word with `readVoice` (`src/lib/voice.ts`), so a new voice re-times the whole film. Online voices receive the script text: ask the user first, and never write an API key in a file. For a recorded voice, get word times by forced alignment. No voice yet? Use estimated timings and say so.
 
 ### 4. Build
 ```bash
@@ -43,7 +45,11 @@ The starter is a working 17-second reel about a pressure cooker. Keep `src/lib/`
 | `src/style.ts` | Colours. Keep the meanings |
 | `src/OneTake.tsx` | Handle, progress-bar object, hidden cuts |
 
+**Choose the look first.** The starter's `World.tsx` is quick and plain. For the dense, painted look of the reference, build on `src/ink/` instead: a renderer with ink lines, painted skins, metal, flames and x-ray. Run the `InkDemo` composition to see it, and read `references/build-notes.md` before starting. Use the quick look only for short or simple reels.
+
 Helpers in `src/lib/`: `Toon` (cel shading, ink outline, see-through, gold flash), `Flow` (streaks), `Flame`, `Arrow`, `Gauge`, `Sparkles`, `Hand`, `CameraRig`, `Captions`, `Stamp`, `Progress`, `Handle`.
+
+`python audio/make_sfx.py` makes 34 sound effects in `public/sfx/`, with nothing to license.
 
 Build order: grey blocks with the camera first, then real models, then effects, then polish. Get the camera right before adding detail.
 
@@ -56,17 +62,21 @@ Rules that break renders if ignored:
 ### 5. Check
 ```bash
 npm run typecheck
-npx remotion render OneTake out/seq --sequence --every-nth-frame=30 --scale=0.4   # quick look
-npm run render
+node shots.mjs OneTake out/look.jpg 0.4 - 60 250 450      # contact sheet of these frame numbers
+npm run draft                                             # whole film at half size
+npm run render && npm run master                          # out/final.mp4 at -14 LUFS
 bash <this-skill>/scripts/check_reel.sh out/final.mp4
+python <this-skill>/scripts/compare_reel.py --voice public/voice.wav reference.mp4 out/final.mp4
 ```
-Open the contact sheet the script makes and look at it. Then go through this list and fix what fails:
+Look at the whole draft at 2 frames a second, write down every weak shot, fix them all, and look again. Expect two or three rounds. Targets for the comparison are in `references/style-breakdown.md`, section 9. Then go through this list and fix what fails:
 
 - [ ] Muted, the captions and pictures alone still explain it
 - [ ] The failure is visible before the fix arrives
 - [ ] Captions never cover the action or sit on a busy or white background
 - [ ] No visible hard cut; no more than about 3 s without a change
 - [ ] Each colour keeps one meaning
+- [ ] Arrows, labels and the moving part are fully inside the frame, and the subject is never edge-on or lost in shadow
+- [ ] No two neighbouring shots use the same angle and size
 - [ ] Contents are readable through see-through parts, not muddy
 - [ ] First and last frames match apart from captions and progress bar
 - [ ] Every fact has a source

@@ -15,7 +15,7 @@ export const Captions = ({ t, phrases }: { t: number; phrases: Phrase[] }) => {
   const shown = p.words.filter(([s]) => t >= s);
   return (
     <AbsoluteFill style={{ top: 318, height: 200, alignItems: "center", opacity: 1 - ramp(t, p.end - 0.1, p.end) }}>
-      <div style={{ width: 700, textAlign: "center", fontFamily, fontSize: 68, lineHeight: "90px", color: C.text, textShadow: shadow }}>
+      <div style={{ width: 840, textAlign: "center", fontFamily, fontSize: 68, lineHeight: "90px", color: C.text, WebkitTextStroke: `10px ${C.ink}`, paintOrder: "stroke fill", textShadow: shadow }}>
         {shown.map(([s, text, key], i) => {
           const k = ramp(t, s, s + 0.08);
           return (

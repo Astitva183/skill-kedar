@@ -7,7 +7,8 @@
     "typecheck": "tsc --noEmit",
     "still": "remotion still OneTake out/still.png",
     "draft": "remotion render OneTake out/draft.mp4 --scale=0.5",
-    "render": "remotion render OneTake out/final.mp4"
+    "render": "remotion render OneTake out/raw.mp4",
+    "master": "ffmpeg -y -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 256k out/final.mp4"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

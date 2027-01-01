@@ -1,0 +1,4 @@
+# id | gap after (s) | Devanagari for the voice | Roman for the captions (* = key word, / = new caption phrase). Spoken and written word counts must match.
+open | 0.3 | एक बर्तन में पानी डालो, और नीचे आग लगा दो. | Ek *bartan mein paani daalo, / aur neeche *aag laga do.
+fail | 0.3 | लेकिन भाप तो ऊपर से भाग गयी! | Lekin bhaap toh / upar se *bhaag gayi!
+lid | 0.3 | तो ढक्कन बंद करो. | Toh *dhakkan band karo.

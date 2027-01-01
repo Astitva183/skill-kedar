@@ -3,7 +3,7 @@
 Studied from a 132.6 s jet-engine reel (1080 x 1920, 60 fps): whole video at 2 frames a second, key moments at 7 to 15 a second, one caption change at all 60. Numbers marked (m) are measured; the rest are observations. How the creator made it is not known. Real parallax and faceted hole edges point to a 3D scene with cartoon shading.
 
 ## Contents
-1. Look  2. Colour  3. Camera  4. Hidden cuts  5. Effects  6. Captions and graphics  7. Hands and character  8. Sound
+1. Look  2. Colour  3. Camera  4. Hidden cuts  5. Effects  6. Captions and graphics  7. Hands and character  8. Sound  9. Numbers to match
 
 ## 1. Look
 - 3D shapes that read as a hand-drawn cartoon: 2 or 3 flat shade steps, thin dark-brown ink lines (about 3 px at 1080 wide), a faint paper or paint texture over everything.
@@ -97,3 +97,18 @@ In the starter: `T.dive` and `T.reset` in `timeline.ts`, and `dark` in `OneTake.
 - **No steady music bed was detected (m):** pauses drop to about -50 dB. Effects appear as short stereo events well below the voice. This comes from measurements, not listening, so check by ear.
 - **Suggested effects list:** clunk for a fitted part, whoosh for a fast move, cloth, ignition, hiss, ratchet for the counter, stall and wheeze for failure, low rumble for the payoff. Place them on the visible contact frame.
 - Leave the pause before a name silent.
+
+## 9. Numbers to match
+From `scripts/compare_reel.py`. They mean nothing alone, so run it on your video and compare. The second column is a 108 s jet reel made with this skill that its owner judged good.
+
+| | Reference (m) | Jet reel (m) | If yours is off |
+|---|---|---|---|
+| Motion, average | 10.4 | 9.0 | Low: holds too long, or the background is empty |
+| Motion, calm half | 8.4 | 8.0 | Low: nothing moves during holds |
+| Motion, fastest tenth | 22.4 | 19.5 | Low: moves are too gentle |
+| Moves per minute | 30 | 35 | 25 to 40 is fine |
+| Typical move | 0.77 s | 0.70 s | Above 1.2 s feels slow |
+| Fine detail | 12.9 | 13.9 | Low: surfaces are plain; paint them |
+| Colour strength | 0.53 | 0.51 | Low: haze or pale hills; cut the fog first |
+| Brightness | 0.59 | 0.67 | |
+| Voice above effects | not known | 13 dB | Under 10: lower the effects |
