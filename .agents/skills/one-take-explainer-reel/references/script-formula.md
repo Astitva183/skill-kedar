@@ -16,6 +16,23 @@ Measured on the reference reel: about 410 words in 132 s (188 words a minute), a
 
 The remaining time is spent naming parts and on analogies.
 
+## The hook (first 5 seconds)
+
+Reference: the thing gets built at once, in one silly sentence. A stronger option, used in the space station reel: **a claim that sounds impossible and is true.**
+
+| Time | Job | Space station reel |
+|---|---|---|
+| 0 to 1 s | Something is already going wrong, with no build-up | "This house is falling." A wooden house drops through clouds, cat on the chimney |
+| 1 to 2 s | A face reacts | "Right now!" Jump in to the person in the window |
+| 2 to 4 s | One huge number, counted up on screen | "At 28,000 kilometres an hour." |
+| 4 to 5.5 s | The contradiction | "And it will never hit the ground." |
+| Next | An offer to the viewer, then the naive build | "Want one? Take a house..." |
+
+- Use an object everyone knows (a house) in the wrong place, not the real machine. The real name can wait until the end.
+- Each phrase gets its own camera position. Four views in five seconds.
+- The hook must be answered by the body ("that's an orbit") and by the loop line.
+- Test: read only the first two lines. If the listener does not ask "how?" or "why?", rewrite them.
+
 ## One round of the chain (10 to 18 s)
 
 1. **Problem**, one short line starting with "Lekin" (but). Show it failing.
@@ -46,9 +63,29 @@ Then the recap replays the winning steps in 6.4 seconds (nose up, speed zero, fi
 - A fix can fail on screen before the right one arrives: the tail flaps flap and nothing happens.
 - A claim nobody has checked is spoken as a claim ("test pilot ka daava hai"), not as a fact.
 
+## Second example: how a space station works (English)
+
+403 words in 122 s (198 a minute). The viewer turns a wooden house into a space station.
+
+| Problem | Fix | Name |
+|---|---|---|
+| Too big and heavy to launch | Send one room at a time and click them together | none |
+| It falls straight back down | Go sideways so fast that you keep missing the Earth | orbit |
+| A little air drags it down | Fire the engines every few weeks | none |
+| No plug in space, and dark on every lap | Solar wings, then batteries | none |
+| The heat cannot leave: "you're living inside a thermos" | Pump it to white panels that glow it away | radiators |
+| Water costs a fortune | Clean sweat, breath and pee; split water for oxygen | none |
+| Metal flecks faster than bullets | A first layer breaks them, the next catches the dust; for big ones, move the house | Whipple shield |
+| Floating makes you weak | Strap in and run two hours a day | none |
+
+- Ends: "So what's holding it up? Nothing at all. Because..." and the video restarts with "This house is falling."
+- The recap is one word per part (rooms, speed, sunlight, water, shields) in the panels of a comic page. All numbered panels are visible from the start, so the page never looks empty.
+- A list of systems is not a story. It became one when every fix caused or exposed the next problem.
+- Given a finished script, keep its facts and topic but rebuild it as this chain, and tell the user what changed.
+
 ## Line style
 
-- Spoken Hinglish in Roman letters. Talk to one friend ("bhai"), not a class.
+- Spoken Hinglish in Roman letters, or plain spoken English. Talk to one friend ("bhai"), not a class.
 - One idea per sentence, 5 to 12 words. Commands beat descriptions: "pankha lagao", not "a fan is installed".
 - Cliff-edge joins: end a line on the question the next one answers.
 - One key word per phrase goes yellow: the noun or verb the picture is showing. Not every phrase needs one.

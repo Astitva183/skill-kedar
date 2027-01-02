@@ -56,6 +56,8 @@ Sudden scene changes are almost absent. The set is swapped while something fills
 | Panel or part passes the lens | 0.2 to 0.4 s | Good for "one part held up close" |
 | Haze dissolve | about 0.4 s | Used once, for the loop |
 
+The starter adds cloud, water, porthole and slash wipes in the same spirit (`src/lib/Wipes.tsx`). They are not from the reference.
+
 In the starter: `T.dive` and `T.reset` in `timeline.ts`, and `dark` in `OneTake.tsx`.
 
 ## 5. Effects
@@ -99,16 +101,18 @@ In the starter: `T.dive` and `T.reset` in `timeline.ts`, and `dark` in `OneTake.
 - Leave the pause before a name silent.
 
 ## 9. Numbers to match
-From `scripts/compare_reel.py`. They mean nothing alone, so run it on your video and compare. The second column is a 108 s jet reel made with this skill that its owner judged good.
+From `scripts/compare_reel.py`. They mean nothing alone, so run it on your video and compare. The second column is a 108 s jet reel made with this skill that its owner judged good. The third is a 122 s space station reel with six different places.
 
-| | Reference (m) | Jet reel (m) | If yours is off |
-|---|---|---|---|
-| Motion, average | 10.4 | 9.0 | Low: holds too long, or the background is empty |
-| Motion, calm half | 8.4 | 8.0 | Low: nothing moves during holds |
-| Motion, fastest tenth | 22.4 | 19.5 | Low: moves are too gentle |
-| Moves per minute | 30 | 35 | 25 to 40 is fine |
-| Typical move | 0.77 s | 0.70 s | Above 1.2 s feels slow |
-| Fine detail | 12.9 | 13.9 | Low: surfaces are plain; paint them |
-| Colour strength | 0.53 | 0.51 | Low: haze or pale hills; cut the fog first |
-| Brightness | 0.59 | 0.67 | |
-| Voice above effects | not known | 13 dB | Under 10: lower the effects |
+| | Reference (m) | Jet reel (m) | Space reel (m) | If yours is off |
+|---|---|---|---|---|
+| Motion, average | 10.4 | 9.0 | 11.3 | Low: holds too long, or the background is empty |
+| Motion, calm half | 8.4 | 8.0 | 6.2 | Low: nothing moves during holds |
+| Motion, fastest tenth | 22.4 | 19.5 | 28.2 | Low: moves are too gentle |
+| Moves per minute | 30 | 35 | 44 | 25 to 45 is fine |
+| Typical move | 0.77 s | 0.70 s | 0.57 s | Above 1.2 s feels slow |
+| Fine detail | 12.9 | 13.9 | 12.4 | Low: surfaces are plain; paint them |
+| Colour strength | 0.53 | 0.51 | 0.57 | Low: haze or pale hills; cut the fog first |
+| Brightness | 0.59 | 0.67 | 0.61 | |
+| Voice above effects | not known | 13 dB | 15 dB | Under 10: lower the effects |
+
+The space reel moves more often but its holds are calmer than the reference (6.2 against 8.4): plain dark space gives the eye little to follow. In empty settings, keep something moving behind the subject, such as the planet turning, drifting parts or speed lines.

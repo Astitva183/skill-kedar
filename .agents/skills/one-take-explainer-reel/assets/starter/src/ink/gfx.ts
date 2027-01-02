@@ -12,12 +12,13 @@ float vn(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.-2.*f);
  return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
   mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ return vn(p)*.5+vn(p*2.03+7.)*.27+vn(p*4.1+3.)*.15+vn(p*8.3)*.08; }
+float ridge(vec3 p){ float a=.5,s=0.,w=1.; for(int i=0;i<5;i++){ float n=1.-abs(vn(p)*2.-1.); n*=n; s+=n*a*w; w=clamp(n*1.6,0.,1.); p=p*2.07+vec3(11.3,5.1,2.7); a*=.5; } return s; }
 `;
 
 const VERT = /* glsl */ `
 #include <common>
 #include <shadowmap_pars_vertex>
-varying vec3 vN, vW, vO, vC; varying vec2 vUv2; varying float vD; flat varying float vId; uniform float uId;
+varying vec3 vN, vW, vO, vC, vV; varying vec2 vUv2; varying float vD; flat varying float vId; uniform float uId;
 #ifdef WAVE
 uniform float uT, uAmp;
 #endif
@@ -39,7 +40,7 @@ void main(){
    vC *= instanceColor.rgb;
   #endif
   #include <project_vertex>
-  vD = -mvPosition.z;
+  vD = -mvPosition.z; vV = mvPosition.xyz;
   #include <worldpos_vertex>
   #include <shadowmap_vertex>
   vec4 wp = vec4(transformed,1.);
@@ -51,9 +52,9 @@ void main(){
 
 const FRAG = /* glsl */ `
 layout(location = 1) out highp vec4 gInfo;
-uniform vec3 color, uGoldC, uFog; uniform float opacity, uGold, uHeat, uMetal, uFlat, uSoft, uT, uNoInk, uMapOn, uFogK, uRough, uCut, uStudio;
+uniform vec3 color, uGoldC, uFog; uniform float opacity, uGold, uHeat, uMetal, uFlat, uSoft, uT, uNoInk, uMapOn, uFogK, uRough, uCut, uStudio, uNight, uFogG, uDim;
 uniform sampler2D map; uniform vec2 uRep;
-varying vec3 vN, vW, vO, vC; varying vec2 vUv2; varying float vD; flat varying float vId;
+varying vec3 vN, vW, vO, vC, vV; varying vec2 vUv2; varying float vD; flat varying float vId;
 #include <common>
 #include <bsdfs>
 #include <lights_pars_begin>
@@ -77,6 +78,30 @@ void main(){
   if(color.b > .5) base = mix(base, vec3(.62,.78,1.), smoothstep(.55,.9,e)*.9);
   flatK = 1.;
 #endif
+#ifdef EARTH
+  vec3 p = normalize(vO); float cst = (vn(p*9.)-.5)*.10 + (vn(p*31.)-.5)*.045 + (vn(p*95.)-.5)*.018; float c0 = fbm(p*2.3+vec3(3.1,1.7,8.2)) + cst; float k = c0 - .515;
+  float nl0 = dot(normalize(vN), directionalLights[0].direction);
+  vec3 sea = k < -.11 ? vec3(.085,.33,.68) : k < -.045 ? vec3(.12,.44,.80) : k < -.014 ? vec3(.20,.58,.89) : vec3(.42,.80,.93);
+  float g1 = fbm(p*13.+4.), lat = abs(p.z), rg = ridge(p*16.);
+  vec3 land = g1 < .44 ? vec3(.20,.52,.25) : g1 < .54 ? vec3(.36,.66,.27) : vec3(.60,.76,.32);
+  float dry = fbm(p*4.1+17.); land = mix(land, g1 < .5 ? vec3(.85,.63,.34) : vec3(.93,.77,.47), smoothstep(.54,.57,dry)); land = mix(land, rg > .86 ? vec3(.94,.95,.97) : vec3(.55,.44,.38), smoothstep(.70,.74,rg)*smoothstep(.02,.05,k));
+  land *= .94 + .12*step(.5, vn(p*190.)); land = k < .008 ? vec3(.97,.87,.62) : land;
+  base = k < 0. ? sea : land; if(lat > .86 + cst) base = vec3(.93,.97,1.);
+  float bl = 1.-abs(vn(p*34.)*2.-1.), bl2 = 1.-abs(vn(p*85.)*2.-1.); vec3 q = p*vec3(5.2,8.5,5.2) + 1.6*fbm(p*3.3) + vec3(uT*.012,0.,0.); float w = fbm(q) + (bl-.5)*.085 + (bl2-.5)*.04;
+  float w2 = fbm(q + vec3(-.05,.10,.10)) + (bl-.5)*.085; if(w > .558) base = w < .57 ? base*vec3(.55,.66,.86) : (w2 > w + .012 ? vec3(.74,.84,.96) : vec3(.97,.985,1.));
+  float day = smoothstep(-.06,.10,nl0); vec3 nightC = base*vec3(.10,.14,.30) + vec3(.012,.02,.07); if(k > .004 && w < .56){ float ct = vn(p*210.)*.6 + vn(p*60.+3.)*.5; if(ct > .78) nightC = vec3(1.,.80,.36); else if(ct > .71) nightC = vec3(.55,.36,.20); }
+  base *= nl0 > .42 ? 1. : .86; base = mix(nightC, base, day); base = mix(base, vec3(1.,.52,.22), (1.-smoothstep(.0,.10,abs(nl0-.03)))*.55); flatK = 1.;
+#endif
+#ifdef SPACE
+  vec3 d = normalize(vO); vec3 wv = d*2.1 + 1.3*fbm(d*2.6+5.); float nb = fbm(wv), nc = fbm(d*3.1+21.), nz = nb + (vn(d*23.)-.5)*.05;
+  base = nz < .40 ? vec3(.070,.085,.270) : nz < .47 ? vec3(.095,.120,.350) : nz < .54 ? vec3(.135,.165,.440) : nz < .60 ? vec3(.20,.20,.52) : vec3(.30,.24,.58); base = mix(base, vec3(.10,.33,.56), smoothstep(.56,.60,nc)*.6);
+  for(int L=0; L<2; L++){ float S = L==0 ? 46. : 105.; vec3 g = d*S, ig = floor(g); float r1 = h31(ig + 3.); if(r1 > (L==0 ? .965 : .93)){ vec3 cc = ig + .3 + .4*vec3(h31(ig+1.),h31(ig+2.),h31(ig+7.)); float ds = length(g-cc)*(L==0 ? 1. : .8); float tw = .75 + .25*sin(uT*3.+r1*900.); float rr = (L==0 ? .13 : .11)*tw; if(ds < rr) base = r1 > .985 ? vec3(1.,.90,.62) : vec3(.97,.98,1.); else if(ds < rr*1.9) base += vec3(.10,.12,.18); } }
+  flatK = 1.;
+#endif
+#ifdef ATMO
+  float av = dot(normalize(vN), normalize(-vV)), ad = smoothstep(-.12,.22,dot(normalize(vN), directionalLights[0].direction));
+  float a0 = av < .07 ? .16 : av < .14 ? .34 : av < .215 ? .58 : av < .29 ? .86 : .62*(1.-smoothstep(.29,.60,av)); alpha = a0*mix(.10,1.,ad); base = av < .14 ? vec3(.30,.62,.98) : av < .215 ? vec3(.45,.76,1.) : vec3(.70,.90,1.); base = mix(vec3(1.,.55,.28), base, smoothstep(.0,.35,ad)); flatK = 1.;
+#endif
 #ifdef SKY
   float y = normalize(vO).y; base = mix(vec3(.62,.82,.95), vec3(.235,.565,.885), smoothstep(-.02,.28,y)); base = mix(base, vec3(.16,.43,.80), smoothstep(.3,.95,y));
   vec3 d = normalize(vO); float wisp = fbm(vec3(d.x*3./max(.12,d.y+.1), d.z*9./max(.12,d.y+.1), 1.)); base = mix(base, vec3(.72,.86,.97), smoothstep(.58,.72,wisp)*.35*smoothstep(.08,.3,y)); flatK = 1.;
@@ -95,7 +120,8 @@ void main(){
   } else c *= 1. + b*.05*(1.-step(.5,uNoInk));
   c = mix(c, mix(vec3(.93,.33,.12), vec3(1.,.72,.26), smoothstep(.45,1.,uHeat+b*.5)), smoothstep(0.,1.,uHeat)*.9);
   c = mix(c, uGoldC*(.85+.3*smoothstep(0.,.7,dot(N,Lv))), uGold*.72);
-  float fog = uFogK*(1.-exp(-vD*vD*1.1e-7 - vD*5.5e-5)); c = mix(c, uFog, clamp(fog,0.,.9));
+  c = mix(c, c*vec3(.25,.30,.52) + vec3(.008,.014,.045), uNight*uDim);
+  float fog = uFogG*uFogK*(1.-exp(-vD*vD*1.1e-7 - vD*5.5e-5)); c = mix(c, uFog, clamp(fog,0.,.9));
 #ifdef GLASS
   float fr = 1.-abs(N.z); float band = smoothstep(.48,.5,fract(vO.x*.55+vO.y*.9))*(1.-smoothstep(.72,.74,fract(vO.x*.55+vO.y*.9)));
   alpha = opacity*(.55+fr*.9); c = mix(c, vec3(1.), band*.28);
@@ -106,7 +132,9 @@ void main(){
 }`;
 
 let nextId = 1;
-export type Opt = { metal?: number; flat?: boolean; soft?: boolean; noInk?: boolean; map?: THREE.Texture; rep?: [number, number]; double?: boolean; opacity?: number; kind?: "FLAME" | "SKY" | "GLASS" | "WAVE"; vcol?: boolean; fog?: number; rough?: number; over?: boolean; cast?: boolean };
+/** Shared by every material: night 0..1 and haze on or off. */
+export const G = { uNight: { value: 0 }, uFogG: { value: 1 } };
+export type Opt = { metal?: number; flat?: boolean; soft?: boolean; noInk?: boolean; map?: THREE.Texture; rep?: [number, number]; double?: boolean; opacity?: number; lit?: boolean; kind?: "FLAME" | "EARTH" | "SPACE" | "ATMO" | "SKY" | "GLASS" | "WAVE"; vcol?: boolean; fog?: number; rough?: number; over?: boolean; cast?: boolean };
 export type InkMat = THREE.ShaderMaterial;
 export const mat = (color: string, o: Opt = {}): InkMat => {
   const m = new THREE.ShaderMaterial({
@@ -114,11 +142,11 @@ export const mat = (color: string, o: Opt = {}): InkMat => {
     uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.lights, {
       color: { value: new THREE.Color(color) }, opacity: { value: o.opacity ?? 1 }, uGold: { value: 0 }, uHeat: { value: 0 }, uMetal: { value: o.metal ?? 0 }, uFlat: { value: o.flat ? 1 : 0 },
       uSoft: { value: o.soft ? 1 : 0 }, uT: { value: 0 }, uAmp: { value: 0 }, uNoInk: { value: o.noInk ? 1 : 0 }, uMapOn: { value: o.map ? 1 : 0 }, map: { value: null }, uRep: { value: new THREE.Vector2(...(o.rep ?? [1, 1])) },
-      uId: { value: nextId = (nextId % 900) + 1 }, uGoldC: { value: new THREE.Color("#FFC928") }, uFog: { value: new THREE.Color("#8FC0E8") }, uFogK: { value: o.fog ?? 1 }, uRough: { value: o.rough ?? 1.6 }, uCut: { value: 0 }, uStudio: { value: 0 },
+      uId: { value: nextId = (nextId % 900) + 1 }, uGoldC: { value: new THREE.Color("#FFC928") }, uFog: { value: new THREE.Color("#8FC0E8") }, uFogK: { value: o.fog ?? 1 }, uRough: { value: o.rough ?? 1.6 }, uCut: { value: 0 }, uStudio: { value: 0 }, uNight: { value: 0 }, uFogG: { value: 1 }, uDim: { value: o.flat || o.lit || o.kind === "FLAME" ? 0 : 1 },
     }]),
     side: o.double ? THREE.DoubleSide : THREE.FrontSide, transparent: !!o.over, depthWrite: !o.over, vertexColors: !!o.vcol,
   });
-  m.uniforms.map.value = o.map ?? null;
+  m.uniforms.map.value = o.map ?? null; m.uniforms.uNight = G.uNight; m.uniforms.uFogG = G.uFogG;
   return m;
 };
 export type Place = { p?: V3; r?: V3; s?: V3 | number };
@@ -173,7 +201,7 @@ export const canvasTex = (w: number, h: number, draw: (g: CanvasRenderingContext
 
 // ---- renderer: solid pass → ink lines → see-through pass → downsample ----
 const quadV = `varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy,0.,1.); }`;
-const INKF = /* glsl */ `varying vec2 v; uniform sampler2D tC, tI; uniform vec2 px; uniform float w;
+const INKF = /* glsl */ `varying vec2 v; uniform sampler2D tC, tI; uniform vec2 px; uniform float w, fd;
 vec3 nn(vec4 i){ return vec3(i.xy, sqrt(max(0.,1.-dot(i.xy,i.xy)))); }
 void main(){
   vec4 c = texture2D(tC, v), i0 = texture2D(tI, v); float sil = 0., cre = 0.; float soft = i0.z < 0. ? 1. : 0.; float dm = i0.w; vec3 n0 = nn(i0);
@@ -182,8 +210,8 @@ void main(){
     float e = max(step(.0005, abs(abs(s.z)-abs(i0.z))), smoothstep(.05,.09,dz)); if(s.z == 0. && i0.z == 0.) e = 0.; sil += e; if(e > .5 && s.w < dm){ dm = s.w; soft = s.z < 0. ? 1. : 0.; }
     vec4 s2 = texture2D(tI, v + d*px*w*.62); if(abs(s2.z-i0.z) < .0005 && i0.z != 0.) cre += smoothstep(.32,.62, 1.-dot(nn(s2),n0));
   }
-  float l = max(smoothstep(.6,2.6,sil), smoothstep(.8,2.6,cre)*.8*(1.-smoothstep(25.,90.,i0.w)));
-  l *= 1.-smoothstep(300.,2200.,dm)*.85;
+  float l = max(smoothstep(.6,2.6,sil), smoothstep(.8,2.6,cre)*.8*(1.-smoothstep(25.,90.,i0.w*fd)));
+  l *= 1.-smoothstep(300.,2200.,dm*fd)*.85;
   vec3 ink = mix(c.rgb*.24, vec3(.085,.062,.05), .55); ink = mix(ink, c.rgb*vec3(.60,.66,.76), soft); 
   gl_FragColor = vec4(mix(c.rgb, ink, l*.94), 1.);
 }`;
@@ -202,7 +230,7 @@ export class Ink {
     this.b = new THREE.WebGLRenderTarget(W, H, { depthTexture: depth, generateMipmaps: false });
     const px = new THREE.Vector2(1 / W, 1 / H);
     const q = (f: string, u: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: quadV, fragmentShader: f, uniforms: u, depthTest: false, depthWrite: false });
-    this.ink = q(INKF, { tC: { value: this.a.textures[0] }, tI: { value: this.a.textures[1] }, px: { value: px }, w: { value: 1.55 * ss * (w / 1080) } });
+    this.ink = q(INKF, { tC: { value: this.a.textures[0] }, tI: { value: this.a.textures[1] }, px: { value: px }, w: { value: 1.55 * ss * (w / 1080) }, fd: { value: 1 } });
     this.out = q(OUTF, { tC: { value: this.b.texture }, px: { value: px.clone().multiplyScalar(ss / 2) } });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.qs.add(this.quad);
   }
